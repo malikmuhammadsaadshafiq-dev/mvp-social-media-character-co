@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Character Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="icon">📝</span>
+        <h1>Social Counter</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+    </header>
+
+    <div class="platform-selector">
+      <button id="btnTwitter" class="platform-btn active" data-platform="twitter">Twitter</button>
+      <button id="btnLinkedin" class="platform-btn" data-platform="linkedin">LinkedIn</button>
+      <button id="btnInstagram" class="platform-btn" data-platform="instagram">Instagram</button>
+    </div>
+
+    <form id="draftForm" class="input-section">
+      <input type="text" id="draftTitle" placeholder="Draft title (e.g., 'Q4 Announcement')" autocomplete="off">
+      <textarea id="contentInput" placeholder="Start typing your post... (e.g., 'Excited to announce our Q4 results showing 40% growth!')" rows="4"></textarea>
+      
+      <div class="char-counter" id="charCount">0/280</div>
+      
+      <div id="threadPreview" class="thread-preview" style="display: none;">
+        <h3>Thread Splitter</h3>
+        <div class="thread-list"></div>
+        <button type="button" id="copyThreadBtn" class="btn-secondary">Copy Thread</button>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Save Draft</button>
+        <button type="button" id="clearBtn" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+
+    <div class="saved-section">
+      <h2>Saved Drafts</h2>
+      
+      <div id="emptyState" class="empty-state">
+        <span class="empty-icon">📭</span>
+        <p>No items yet</p>
+        <span class="empty-sub">Write something above and hit Save!</span>
+      </div>
+
+      <div id="itemsList" class="items-list"></div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
